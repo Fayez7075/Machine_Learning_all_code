@@ -1,0 +1,26 @@
+#comprehension
+temp = [35, 40, 28, 34]
+
+faren = [item*(9/5)+32 for item in temp]
+print(faren)
+ 
+faren1 = [item*(9/5)+32 for item in temp if item % 2 == 0]
+print(faren1)
+
+
+squares = [x**2 for x in range(6)]
+
+even = [x for x in range(10) if x % 2 == 0]
+
+map = {x : x**2 for x in range(5)}
+
+
+
+unique_initialis = {w[0].lower() for w in ["Alice", "Blex", "Eta"]}
+
+print(f"squar: {squares}")
+print(f"map: {map}")
+print(f"uq:{unique_initialis}")
+
+
+

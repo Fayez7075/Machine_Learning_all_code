@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)https://www.kaggle.com/competitions/playground-series-s5e11/team -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Predicting Loan Payback | Kaggle</title>
+  
+    <meta name="robots" content="index, follow">
+  <meta name="description" content="Metadata on ~5,000 movies from TMDb">
+    <meta name="keywords" content="arts and entertainment,movies and tv shows">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC">
+  <script src="./Predicting Loan Payback _ Kaggle_files/cb=gapi.loaded_0" nonce="" async=""></script><script nonce="" type="text/javascript">
+    window["pageRequestStartTime"] = 1764399789611;
+    window["pageRequestEndTime"] = 1764399789739;
+    window["initialPageLoadStartTime"] = new Date().getTime();
+  </script>
+  <script nonce="" id="gsi-client" src="./Predicting Loan Payback _ Kaggle_files/client" async="" defer=""></script>
+  <script nonce="">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-130aa551eed36ad2c30c.html";</script>
+  <link rel="preconnect" href="https://www.google-analytics.com/" crossorigin="anonymous"><link rel="preconnect" href="https://stats.g.doubleclick.net/"><link rel="preconnect" href="https://storage.googleapis.com/"><link rel="preconnect" href="https://apis.google.com/">
+    <link href="https://www.kaggle.com/static/images/favicon.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon">
+  <link rel="manifest" href="https://www.kaggle.com/static/json/manifest.json" crossorigin="use-credentials">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+
+  <link href="./Predicting Loan Payback _ Kaggle_files/css" rel="preload" as="style">
+  <link href="./Predicting Loan Payback _ Kaggle_files/css2" rel="preload" as="style">
+  <link href="./Predicting Loan Payback _ Kaggle_files/css" rel="stylesheet" media="all" id="async-google-font-1">
+  <link href="./Predicting Loan Payback _ Kaggle_files/css2" rel="stylesheet" media="all" id="async-google-font-2">
+  <script nonce="" type="text/javascript">
+    const styleSheetIds = ["async-google-font-1", "async-google-font-2"];
+    styleSheetIds.forEach(function (id) {
+      document.getElementById(id).addEventListener("load", function() {
+        this.media = "all";
+      });
+    });
+  </script>
+
+
+    <link rel="canonical" href="https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata">
+    <link rel="stylesheet" type="text/css" href="./Predicting Loan Payback _ Kaggle_files/app.css">
+
+  
+    
+ 
+      <script nonce="">
+        try{(function(a,s,y,n,c,h,i,d,e){d=s.createElement("style");
+        d.appendChild(s.createTextNode(""));s.head.appendChild(d);d=d.sheet;
+        y=y.map(x => d.insertRule(x + "{ opacity: 0 !important }"));
+        h.start=1*new Date;h.end=i=function(){y.forEach(x => x<d.cssRules.length ? d.deleteRule(x) : {})};
+        (a[n]=a[n]||[]).hide=h;setTimeout(function(){i();h.end=null},c);h.timeout=c;
+        })(window,document,['.site-header-react__nav'],'dataLayer',2000,{'GTM-52LNT9S':true});}catch(ex){}
+    </script><style id="googleidentityservice_button_styles" nonce="">.qJTHM{-moz-user-select:none;-webkit-user-select:none;-ms-user-select:none;color:#202124;direction:ltr;-webkit-touch-callout:none;font-family:"Roboto-Regular",arial,sans-serif;-webkit-font-smoothing:antialiased;font-weight:400;margin:0;overflow:hidden;-webkit-text-size-adjust:100%}.ynRLnc{left:-9999px;position:absolute;top:-9999px}.L6cTce{display:none}.bltWBb{overflow-wrap:break-word;word-break:break-word}.hSRGPd{color:#1a73e8;cursor:pointer;font-weight:500;text-decoration:none}.Bz112c-W3lGp{height:16px;width:16px}.Bz112c-E3DyYd{height:20px;width:20px}.Bz112c-r9oPif{height:24px;width:24px}.Bz112c-u2z5K{height:36px;width:36px}.Bz112c-uaxL4e{border-radius:10px}.LgbsSe-Bz112c{display:block}.S9gUrf-YoZ4jf{border:none;margin:0;padding:0}.S9gUrf-YoZ4jf *{border:none;margin:0;padding:0}.fFW7wc-ibnC6b>.aZ2wEe>div{border-color:#4285f4}.P1ekSe-ZMv3u{-webkit-transition:height linear .2s;transition:height linear .2s}.P1ekSe-ZMv3u>div:nth-child(1){background-color:#1a73e8!important;-webkit-transition:width linear .3s;transition:width linear .3s}.P1ekSe-ZMv3u>div:nth-child(2){background-image:-webkit-gradient(linear,left top,right top,from(rgba(255,255,255,.7)),to(rgba(255,255,255,.7))),-webkit-gradient(linear,left top,right top,from(#1a73e8),to(#1a73e8))!important;background-image:-webkit-linear-gradient(left,rgba(255,255,255,.7),rgba(255,255,255,.7)),-webkit-linear-gradient(left,#1a73e8,#1a73e8)!important;background-image:linear-gradient(to right,rgba(255,255,255,.7),rgba(255,255,255,.7)),linear-gradient(to right,#1a73e8,#1a73e8)!important}.P1ekSe-ZMv3u>div:nth-child(3){background-image:-webkit-gradient(linear,left top,right top,from(rgba(255,255,255,.7)),to(rgba(255,255,255,.7))),-webkit-gradient(linear,left top,right top,from(#1a73e8),to(#1a73e8))!important;background-image:-webkit-linear-gradient(left,rgba(255,255,255,.7),rgba(255,255,255,.7)),-webkit-linear-gradient(left,#1a73e8,#1a73e8)!important;background-image:linear-gradient(to right,rgba(255,255,255,.7),rgba(255,255,255,.7)),linear-gradient(to right,#1a73e8,#1a73e8)!important}.haAclf{display:inline-block}.nsm7Bb-HzV7m-LgbsSe{border-radius:4px;box-sizing:border-box;-webkit-transition:background-color .218s,border-color .218s;transition:background-color .218s,border-color .218s;-moz-user-select:none;-webkit-user-select:none;-ms-user-select:none;-webkit-appearance:none;background-color:#fff;background-image:none;border:1px solid #dadce0;color:#3c4043;cursor:pointer;font-family:"Google Sans",arial,sans-serif;font-size:14px;height:40px;letter-spacing:.25px;outline:none;overflow:hidden;padding:0 12px;position:relative;text-align:center;vertical-align:middle;white-space:nowrap;width:auto}@media screen and (-ms-high-contrast:active){.nsm7Bb-HzV7m-LgbsSe{border:2px solid windowText;color:windowText}}@media screen and (preferes-contrast:more){.nsm7Bb-HzV7m-LgbsSe{color:#000}}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe{font-size:14px;height:32px;letter-spacing:.25px;padding:0 10px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe{font-size:11px;height:20px;letter-spacing:.3px;padding:0 8px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe{padding:0;width:40px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.pSzOP-SxQuSe{width:32px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.purZT-SxQuSe{width:20px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK{border-radius:20px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK.pSzOP-SxQuSe{border-radius:16px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK.purZT-SxQuSe{border-radius:10px}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc{border:none;color:#fff}.nsm7Bb-HzV7m-LgbsSe.MFS4be-v3pZbf-Ia7Qfc{background-color:#1a73e8}.nsm7Bb-HzV7m-LgbsSe.MFS4be-JaPV2b-Ia7Qfc{background-color:#202124;color:#e8eaed}@media screen and (prefers-contrast:more){.nsm7Bb-HzV7m-LgbsSe.MFS4be-JaPV2b-Ia7Qfc{color:#fff}}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:18px;margin-right:8px;min-width:18px;width:18px}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:14px;min-width:14px;width:14px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:10px;min-width:10px;width:10px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin-left:8px;margin-right:-4px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin:0;padding:10px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{padding:8px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{padding:4px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-top-left-radius:3px;border-bottom-left-radius:3px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;background-color:#fff;height:36px;margin-left:-10px;margin-right:12px;min-width:36px;width:36px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf .nsm7Bb-HzV7m-LgbsSe-Bz112c,.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin:0;padding:0}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{height:28px;margin-left:-8px;margin-right:10px;min-width:28px;width:28px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{height:16px;margin-left:-6px;margin-right:8px;min-width:16px;width:16px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:3px;margin-left:2px;margin-right:0;padding:0}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:18px}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:14px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:8px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-bN97Pc-sM5MNb{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;-webkit-box-align:center;align-items:center;-webkit-flex-direction:row;-webkit-box-orient:horizontal;-webkit-box-direction:normal;flex-direction:row;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;height:100%;position:relative;width:100%}.nsm7Bb-HzV7m-LgbsSe .oXtfBe-l4eHX{-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-BPrWId{-webkit-flex-grow:1;-webkit-box-flex:1;flex-grow:1;font-family:"Google Sans",arial,sans-serif;font-weight:500;overflow:hidden;text-overflow:ellipsis;vertical-align:top}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-BPrWId{font-weight:300}.nsm7Bb-HzV7m-LgbsSe .oXtfBe-l4eHX .nsm7Bb-HzV7m-LgbsSe-BPrWId{-webkit-flex-grow:0;-webkit-box-flex:0;flex-grow:0}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-MJoBVe{-webkit-transition:background-color .218s;transition:background-color .218s;bottom:0;left:0;position:absolute;right:0;top:0}.nsm7Bb-HzV7m-LgbsSe:hover,.nsm7Bb-HzV7m-LgbsSe:focus{box-shadow:none;border-color:rgb(210,227,252);outline:none}.nsm7Bb-HzV7m-LgbsSe:focus-within{outline:2px solid #00639b;border-color:transparent}.nsm7Bb-HzV7m-LgbsSe:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(66,133,244,.08)}.nsm7Bb-HzV7m-LgbsSe:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(66,133,244,.1)}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.24)}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.32)}.nsm7Bb-HzV7m-LgbsSe .n1UuX-DkfjY{border-radius:50%;display:-webkit-box;display:-webkit-flex;display:flex;height:20px;margin-left:-4px;margin-right:8px;min-width:20px;width:20px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId{font-family:"Roboto";font-size:12px;text-align:left}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .ssJRIf,.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff .fmcmS{overflow:hidden;text-overflow:ellipsis}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;-webkit-box-align:center;align-items:center;color:#5f6368;fill:#5f6368;font-size:11px;font-weight:400}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.MFS4be-Ia7Qfc .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{color:#e8eaed;fill:#e8eaed}@media screen and (prefers-contrast:more){.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff,.nsm7Bb-HzV7m-LgbsSe.jVeSEe.MFS4be-Ia7Qfc .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{color:#000;fill:#000}}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff .Bz112c{height:18px;margin:-3px -3px -3px 2px;min-width:18px;width:18px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-top-left-radius:0;border-bottom-left-radius:0;border-top-right-radius:3px;border-bottom-right-radius:3px;margin-left:12px;margin-right:-10px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:18px}.L5Fo6c-sM5MNb{border:0;display:block;left:0;position:relative;top:0}.L5Fo6c-bF1uUb{border-radius:4px;bottom:0;cursor:pointer;left:0;position:absolute;right:0;top:0}.L5Fo6c-bF1uUb:focus{border:none;outline:none}sentinel{}</style><style></style>
+    <script nonce="">
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-T7QHS60L4Q', {
+            'optimize_id': 'GTM-52LNT9S',
+            'displayFeaturesTask': null,
+            'send_page_view': false,
+            'content_group1': 'Datasets',
+            'user_properties': {
+                'logged_in': true,
+            }
+        });
+    </script>
+    <script nonce="" async="" src="./Predicting Loan Payback _ Kaggle_files/js"></script>
+
+  
+    
+    <meta property="og:url" content="https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata">
+    <meta property="og:title" content="TMDB 5000 Movie Dataset">
+    <meta property="og:description" content="Metadata on ~5,000 movies from TMDb">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://storage.googleapis.com/kaggle-datasets-images/138/287/229bfb5d3dd1a49cc5ac899c45ca2213/dataset-card.png">
+    <meta property="fb:app_id" content="2665027677054710">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@kaggledatasets">
+
+
+  <meta name="twitter:site" content="@Kaggle"> 
+  
+    
+    <script nonce="" type="application/ld+json">{"@context":"http://schema.org/","@type":"Dataset","name":"TMDB 5000 Movie Dataset","description":"### Background\nWhat can we say about the success of a movie before it is released? Are there certain companies (Pixar?) that have found a consistent formula? Given that major films costing over $100 million to produce can still flop, this question is more important than ever to the industry. Film aficionados might have different interests. Can we predict which films will be highly rated, whether or not they are a commercial success?\n\nThis is a great place to start digging in to those questions, with data on the plot, cast, crew, budget, and revenues of several thousand films.\n\n### Data Source Transfer Summary\nWe (Kaggle) have removed the original version of this dataset per a [DMCA](https://en.wikipedia.org/wiki/Digital_Millennium_Copyright_Act) takedown request from IMDB. In order to minimize the impact, we're replacing it with a similar set of films and data fields from [The Movie Database (TMDb)](themoviedb.org) in accordance with [their terms of use](https://www.themoviedb.org/documentation/api/terms-of-use). The bad news is that kernels built on the old dataset will most likely no longer work.\n\nThe good news is that:\n\n- You can port your existing kernels over with a bit of editing. [This kernel](https://www.kaggle.com/sohier/getting-imdb-kernels-working-with-tmdb-data/) offers functions and examples for doing so. You can also find [a general introduction to the new format here](https://www.kaggle.com/sohier/tmdb-format-introduction).\n\n- The new dataset contains full credits for both the cast and the crew, rather than just the first three actors.\n\n- Actor and actresses are now listed in the order they appear in the credits. It's unclear what ordering the original dataset used; for the movies I spot checked it didn't line up with either the credits order or IMDB's stars order.\n\n- The revenues appear to be more current. For example, IMDB's figures for Avatar seem to be from 2010 and understate the film's global revenues by over $2 billion.\n\n- Some of the movies that we weren't able to port over (a couple of hundred) were just bad entries. For example, [this IMDB entry](http://www.imdb.com/title/tt5289954/?ref_=fn_t...) has basically no accurate information at all. It lists Star Wars Episode VII as a documentary.\n\n### Data Source Transfer Details\n\n- Several of the new columns contain json. You can save a bit of time by porting the load data functions [from this kernel]().\n\n- Even in simple fields like runtime may not be consistent across versions. For example, previous dataset shows the duration for Avatar's extended cut while TMDB shows the time for the original version.\n\n- There's now a separate file containing the full credits for both the cast and crew.\n\n- All fields are filled out by users so don't expect them to agree on keywords, genres, ratings, or the like.\n\n- Your existing kernels will continue to render normally until they are re-run.\n\n- If you are curious about how this dataset was prepared, the code to access TMDb's API is posted [here](https://gist.github.com/SohierDane/4a84cb96d220fc4791f52562be37968b).\n\nNew columns:\n\n- homepage\n\n- id\n\n- original_title\n\n- overview\n\n- popularity\n\n- production_companies\n\n- production_countries\n\n- release_date\n\n- spoken_languages\n\n- status\n\n- tagline\n\n- vote_average\n\nLost columns:\n\n- actor_1_facebook_likes\n\n- actor_2_facebook_likes\n\n- actor_3_facebook_likes\n\n- aspect_ratio\n\n- cast_total_facebook_likes\n\n- color\n\n- content_rating\n\n- director_facebook_likes\n\n- facenumber_in_poster\n\n- movie_facebook_likes\n\n- movie_imdb_link\n\n- num_critic_for_reviews\n\n- num_user_for_reviews\n\n### Open Questions About the Data\nThere are some things we haven't had a chance to confirm about the new dataset. If you have any insights, please let us know in the forums!\n\n- Are the budgets and revenues all in US dollars? Do they consistently show the global revenues?\n\n- This dataset hasn't yet gone through a data quality analysis. Can you find any obvious corrections? For example, in the IMDb version it was necessary to treat values of zero in the budget field as missing. Similar findings would be very helpful to your fellow Kagglers! (It's probably a good idea to keep treating zeros as missing, with the caveat that missing budgets much more likely to have been from small budget films in the first place).\n\n### Inspiration\n\n- Can you categorize the films by type, such as animated or not? We don't have explicit labels for this, but it should be possible to build them from the crew's job titles.\n\n- How sharp is the divide between major film studios and the independents? Do those two groups fall naturally out of a clustering analysis or is something more complicated going on?\n\n### Acknowledgements\nThis dataset was generated from [The Movie Database](themoviedb.org) API. This product uses the TMDb API but is not endorsed or certified by TMDb.\nTheir API also provides access to data on many additiona...","url":"https://www.kaggle.com/tmdb/tmdb-movie-metadata","version":2,"keywords":["subject, arts and entertainment","subject, arts and entertainment, movies and tv shows"],"license":{"@type":"CreativeWork","name":"Other (specified in description)","url":""},"identifier":["138"],"includedInDataCatalog":{"@type":"DataCatalog","name":"Kaggle","url":"https://www.kaggle.com"},"creator":{"@type":"Organization","name":"The Movie Database (TMDb)","url":"https://www.kaggle.com/organizations/tmdb","image":"https://storage.googleapis.com/kaggle-organizations/1030/thumbnail.png%3Fr=355"},"distribution":[{"@type":"DataDownload","requiresSubscription":true,"encodingFormat":"zip","fileFormat":"zip","contentUrl":"https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata/download?datasetVersionNumber=2","contentSize":"9317430 bytes"}],"commentCount":67,"dateModified":"2017-09-28T01:09:12.897Z","discussionUrl":"https://www.kaggle.com/tmdb/tmdb-movie-metadata/discussion","alternateName":"Metadata on ~5,000 movies from TMDb","isAccessibleForFree":true,"thumbnailUrl":"https://storage.googleapis.com/kaggle-datasets-images/138/287/229bfb5d3dd1a49cc5ac899c45ca2213/dataset-card.png","interactionStatistic":[{"@type":"InteractionCounter","interactionType":"http://schema.org/CommentAction","userInteractionCount":67},{"@type":"InteractionCounter","interactionType":"http://schema.org/DownloadAction","userInteractionCount":485064},{"@type":"InteractionCounter","interactionType":"http://schema.org/ViewAction","userInteractionCount":2127063},{"@type":"InteractionCounter","interactionType":"http://schema.org/LikeAction","userInteractionCount":4180}]}</script>
+
+
+  
+    
+
+  
+    
+
+
+    <script nonce="">window['useKaggleAnalytics'] = true;</script>
+
+  <script id="gapi-target" nonce="" src="./Predicting Loan Payback _ Kaggle_files/api.js.download" defer="" async="" gapi_processed="true"></script>
+  <script nonce="" src="./Predicting Loan Payback _ Kaggle_files/runtime.js.download"></script>
+  <script nonce="" src="./Predicting Loan Payback _ Kaggle_files/vendor.js.download"></script>
+  <script nonce="" src="./Predicting Loan Payback _ Kaggle_files/app.js.download"></script><style id="_goober"> .go1475592160{height:0;}.go1671063245{height:auto;}.go1888806478{display:flex;flex-wrap:wrap;flex-grow:1;}@media (min-width:600px){.go1888806478{flex-grow:initial;min-width:288px;}}.go167266335{background-color:#313131;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:#fff;align-items:center;padding:6px 16px;border-radius:4px;box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12);}.go3162094071{padding-left:20px;}.go3844575157{background-color:#313131;}.go1725278324{background-color:#43a047;}.go3651055292{background-color:#d32f2f;}.go4215275574{background-color:#ff9800;}.go1930647212{background-color:#2196f3;}.go946087465{display:flex;align-items:center;padding:8px 0;}.go703367398{display:flex;align-items:center;margin-left:auto;padding-left:16px;margin-right:-8px;}.go3963613292{width:100%;position:relative;transform:translateX(0);top:0;right:0;bottom:0;left:0;min-width:288px;}.go1141946668{box-sizing:border-box;display:flex;max-height:100%;position:fixed;z-index:1400;height:auto;width:auto;transition:top 300ms ease 0ms,right 300ms ease 0ms,bottom 300ms ease 0ms,left 300ms ease 0ms,max-width 300ms ease 0ms;pointer-events:none;max-width:calc(100% - 40px);}.go1141946668 .notistack-CollapseWrapper{padding:6px 0px;transition:padding 300ms ease 0ms;}@media (max-width:599.95px){.go1141946668{width:100%;max-width:calc(100% - 32px);}}.go3868796639 .notistack-CollapseWrapper{padding:2px 0px;}.go3118922589{top:14px;flex-direction:column;}.go1453831412{bottom:14px;flex-direction:column-reverse;}.go4027089540{left:20px;}@media (min-width:600px){.go4027089540{align-items:flex-start;}}@media (max-width:599.95px){.go4027089540{left:16px;}}.go2989568495{right:20px;}@media (min-width:600px){.go2989568495{align-items:flex-end;}}@media (max-width:599.95px){.go2989568495{right:16px;}}.go4034260886{left:50%;transform:translateX(-50%);}@media (min-width:600px){.go4034260886{align-items:center;}}</style>
+    <script nonce="" type="text/javascript">
+      window.kaggleStackdriverConfig = {
+        key: 'AIzaSyA4eNqUdRRskJsCZWVz-qL655Xa5JEMreE',
+        projectId: 'kaggle-161607',
+        service: 'web-fe-canary',
+        version: 'ci',
+        userId: '30934130'
+      }
+    </script>
+<script type="text/javascript" src="./Predicting Loan Payback _ Kaggle_files/MathJax.js.download"></script><style data-styled="active" data-styled-version="6.1.19"></style><style type="text/css">.MathJax_Hover_Frame {border-radius: .25em; -webkit-border-radius: .25em; -moz-border-radius: .25em; -khtml-border-radius: .25em; box-shadow: 0px 0px 15px #83A; -webkit-box-shadow: 0px 0px 15px #83A; -moz-box-shadow: 0px 0px 15px #83A; -khtml-box-shadow: 0px 0px 15px #83A; border: 1px solid #A6D ! important; display: inline-block; position: absolute}
+.MathJax_Menu_Button .MathJax_Hover_Arrow {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 4px; -webkit-border-radius: 4px; -moz-border-radius: 4px; -khtml-border-radius: 4px; font-family: 'Courier New',Courier; font-size: 9px; color: #F0F0F0}
+.MathJax_Menu_Button .MathJax_Hover_Arrow span {display: block; background-color: #AAA; border: 1px solid; border-radius: 3px; line-height: 0; padding: 4px}
+.MathJax_Hover_Arrow:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_Hover_Arrow:hover span {background-color: #CCC!important}
+</style><style type="text/css">#MathJax_About {position: fixed; left: 50%; width: auto; text-align: center; border: 3px outset; padding: 1em 2em; background-color: #DDDDDD; color: black; cursor: default; font-family: message-box; font-size: 120%; font-style: normal; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; border-radius: 15px; -webkit-border-radius: 15px; -moz-border-radius: 15px; -khtml-border-radius: 15px; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_About.MathJax_MousePost {outline: none}
+.MathJax_Menu {position: absolute; background-color: white; color: black; width: auto; padding: 2px; border: 1px solid #CCCCCC; margin: 0; cursor: default; font: menu; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+.MathJax_MenuItem {padding: 2px 2em; background: transparent}
+.MathJax_MenuArrow {position: absolute; right: .5em; padding-top: .25em; color: #666666; font-size: .75em}
+.MathJax_MenuActive .MathJax_MenuArrow {color: white}
+.MathJax_MenuArrow.RTL {left: .5em; right: auto}
+.MathJax_MenuCheck {position: absolute; left: .7em}
+.MathJax_MenuCheck.RTL {right: .7em; left: auto}
+.MathJax_MenuRadioCheck {position: absolute; left: 1em}
+.MathJax_MenuRadioCheck.RTL {right: 1em; left: auto}
+.MathJax_MenuLabel {padding: 2px 2em 4px 1.33em; font-style: italic}
+.MathJax_MenuRule {border-top: 1px solid #CCCCCC; margin: 4px 1px 0px}
+.MathJax_MenuDisabled {color: GrayText}
+.MathJax_MenuActive {background-color: Highlight; color: HighlightText}
+.MathJax_MenuDisabled:focus, .MathJax_MenuLabel:focus {background-color: #E8E8E8}
+.MathJax_ContextMenu:focus {outline: none}
+.MathJax_ContextMenu .MathJax_MenuItem:focus {outline: none}
+#MathJax_AboutClose {top: .2em; right: .2em}
+.MathJax_Menu .MathJax_MenuClose {top: -10px; left: -10px}
+.MathJax_MenuClose {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; font-family: 'Courier New',Courier; font-size: 24px; color: #F0F0F0}
+.MathJax_MenuClose span {display: block; background-color: #AAA; border: 1.5px solid; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; line-height: 0; padding: 8px 0 6px}
+.MathJax_MenuClose:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_MenuClose:hover span {background-color: #CCC!important}
+.MathJax_MenuClose:hover:focus {outline: none}
+</style><style type="text/css">.MathJax_Preview .MJXf-math {color: inherit!important}
+</style><style type="text/css">.MJX_Assistive_MathML {position: absolute!important; top: 0; left: 0; clip: rect(1px, 1px, 1px, 1px); padding: 1px 0 0 0!important; border: 0!important; height: 1px!important; width: 1px!important; overflow: hidden!important; display: block!important; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none}
+.MJX_Assistive_MathML.MJX_Assistive_MathML_Block {width: 100%!important}
+</style><style type="text/css">#MathJax_Zoom {position: absolute; background-color: #F0F0F0; overflow: auto; display: block; z-index: 301; padding: .5em; border: 1px solid black; margin: 0; font-weight: normal; font-style: normal; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; -webkit-box-sizing: content-box; -moz-box-sizing: content-box; box-sizing: content-box; box-shadow: 5px 5px 15px #AAAAAA; -webkit-box-shadow: 5px 5px 15px #AAAAAA; -moz-box-shadow: 5px 5px 15px #AAAAAA; -khtml-box-shadow: 5px 5px 15px #AAAAAA; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_ZoomOverlay {position: absolute; left: 0; top: 0; z-index: 300; display: inline-block; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+#MathJax_ZoomFrame {position: relative; display: inline-block; height: 0; width: 0}
+#MathJax_ZoomEventTrap {position: absolute; left: 0; top: 0; z-index: 302; display: inline-block; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+</style><style type="text/css">.MathJax_Preview {color: #888; display: contents}
+#MathJax_Message {position: fixed; left: 1em; bottom: 1.5em; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap}
+#MathJax_MSIE_Frame {position: absolute; top: 0; left: 0; width: 0px; z-index: 101; border: 0px; margin: 0px; padding: 0px}
+.MathJax_Error {color: #CC0000; font-style: italic}
+</style><style type="text/css">.MJXp-script {font-size: .8em}
+.MJXp-right {-webkit-transform-origin: right; -moz-transform-origin: right; -ms-transform-origin: right; -o-transform-origin: right; transform-origin: right}
+.MJXp-bold {font-weight: bold}
+.MJXp-italic {font-style: italic}
+.MJXp-scr {font-family: MathJax_Script,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-frak {font-family: MathJax_Fraktur,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-sf {font-family: MathJax_SansSerif,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-cal {font-family: MathJax_Caligraphic,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-mono {font-family: MathJax_Typewriter,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-largeop {font-size: 150%}
+.MJXp-largeop.MJXp-int {vertical-align: -.2em}
+.MJXp-math {display: inline-block; line-height: 1.2; text-indent: 0; font-family: 'Times New Roman',Times,STIXGeneral,serif; white-space: nowrap; border-collapse: collapse}
+.MJXp-display {display: block; text-align: center; margin: 1em 0}
+.MJXp-math span {display: inline-block}
+.MJXp-box {display: block!important; text-align: center}
+.MJXp-box:after {content: " "}
+.MJXp-rule {display: block!important; margin-top: .1em}
+.MJXp-char {display: block!important}
+.MJXp-mo {margin: 0 .15em}
+.MJXp-mfrac {margin: 0 .125em; vertical-align: .25em}
+.MJXp-denom {display: inline-table!important; width: 100%}
+.MJXp-denom > * {display: table-row!important}
+.MJXp-surd {vertical-align: top}
+.MJXp-surd > * {display: block!important}
+.MJXp-script-box > *  {display: table!important; height: 50%}
+.MJXp-script-box > * > * {display: table-cell!important; vertical-align: top}
+.MJXp-script-box > *:last-child > * {vertical-align: bottom}
+.MJXp-script-box > * > * > * {display: block!important}
+.MJXp-mphantom {visibility: hidden}
+.MJXp-munderover, .MJXp-munder {display: inline-table!important}
+.MJXp-over {display: inline-block!important; text-align: center}
+.MJXp-over > * {display: block!important}
+.MJXp-munderover > *, .MJXp-munder > * {display: table-row!important}
+.MJXp-mtable {vertical-align: .25em; margin: 0 .125em}
+.MJXp-mtable > * {display: inline-table!important; vertical-align: middle}
+.MJXp-mtr {display: table-row!important}
+.MJXp-mtd {display: table-cell!important; text-align: center; padding: .5em 0 0 .5em}
+.MJXp-mtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-mlabeledtr {display: table-row!important}
+.MJXp-mlabeledtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mlabeledtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-merror {background-color: #FFFF88; color: #CC0000; border: 1px solid #CC0000; padding: 1px 3px; font-style: normal; font-size: 90%}
+.MJXp-scale0 {-webkit-transform: scaleX(.0); -moz-transform: scaleX(.0); -ms-transform: scaleX(.0); -o-transform: scaleX(.0); transform: scaleX(.0)}
+.MJXp-scale1 {-webkit-transform: scaleX(.1); -moz-transform: scaleX(.1); -ms-transform: scaleX(.1); -o-transform: scaleX(.1); transform: scaleX(.1)}
+.MJXp-scale2 {-webkit-transform: scaleX(.2); -moz-transform: scaleX(.2); -ms-transform: scaleX(.2); -o-transform: scaleX(.2); transform: scaleX(.2)}
+.MJXp-scale3 {-webkit-transform: scaleX(.3); -moz-transform: scaleX(.3); -ms-transform: scaleX(.3); -o-transform: scaleX(.3); transform: scaleX(.3)}
+.MJXp-scale4 {-webkit-transform: scaleX(.4); -moz-transform: scaleX(.4); -ms-transform: scaleX(.4); -o-transform: scaleX(.4); transform: scaleX(.4)}
+.MJXp-scale5 {-webkit-transform: scaleX(.5); -moz-transform: scaleX(.5); -ms-transform: scaleX(.5); -o-transform: scaleX(.5); transform: scaleX(.5)}
+.MJXp-scale6 {-webkit-transform: scaleX(.6); -moz-transform: scaleX(.6); -ms-transform: scaleX(.6); -o-transform: scaleX(.6); transform: scaleX(.6)}
+.MJXp-scale7 {-webkit-transform: scaleX(.7); -moz-transform: scaleX(.7); -ms-transform: scaleX(.7); -o-transform: scaleX(.7); transform: scaleX(.7)}
+.MJXp-scale8 {-webkit-transform: scaleX(.8); -moz-transform: scaleX(.8); -ms-transform: scaleX(.8); -o-transform: scaleX(.8); transform: scaleX(.8)}
+.MJXp-scale9 {-webkit-transform: scaleX(.9); -moz-transform: scaleX(.9); -ms-transform: scaleX(.9); -o-transform: scaleX(.9); transform: scaleX(.9)}
+.MathJax_PHTML .noError {vertical-align: ; font-size: 90%; text-align: left; color: black; padding: 1px 3px; border: 1px solid}
+</style><link rel="stylesheet" type="text/css" href="./Predicting Loan Payback _ Kaggle_files/2736.f5129f48620a03126642.css"><style data-emotion="css-global" data-s=""></style><style data-emotion="css-global" data-s=""></style><style data-emotion="css-global" data-s=""></style><style data-emotion="css" data-s=""></style><script src="./Predicting Loan Payback _ Kaggle_files/loader.js.download" data-loaded="1"></script><script type="text/javascript" charset="UTF-8" nonce="" src="./Predicting Loan Payback _ Kaggle_files/loader(1).js.download"></script><link id="load-css-0" rel="stylesheet" type="text/css" href="./Predicting Loan Payback _ Kaggle_files/tooltip.css"><link id="load-css-1" rel="stylesheet" type="text/css" href="./Predicting Loan Payback _ Kaggle_files/util.css"><link id="load-css-2" rel="stylesheet" type="text/css" href="./Predicting Loan Payback _ Kaggle_files/controls.css"><script type="text/javascript" charset="UTF-8" src="./Predicting Loan Payback _ Kaggle_files/jsapi_compiled_default_module.js.download" nonce=""></script><script type="text/javascript" charset="UTF-8" src="./Predicting Loan Payback _ Kaggle_files/jsapi_compiled_graphics_module.js.download" nonce=""></script><script type="text/javascript" charset="UTF-8" src="./Predicting Loan Payback _ Kaggle_files/jsapi_compiled_ui_module.js.download" nonce=""></script><script type="text/javascript" charset="UTF-8" src="./Predicting Loan Payback _ Kaggle_files/jsapi_compiled_corechart_module.js.download" nonce=""></script><script type="text/javascript" charset="UTF-8" src="./Predicting Loan Payback _ Kaggle_files/jsapi_compiled_controls_module.js.download" nonce=""></script><style>:root {
+  /* Color Scheme */
+  --background-color: #1c1d20;
+  --primary-text-color: rgba(255, 255, 255, 0.87);
+  --secondary-text-color: rgba(255, 255, 255, 0.6);
+  --divider-color: #2f3136;
+  --control-background-color: #2a2d31;
+  --accent-color: #1ebeff;
+  --disabled-opacity: 0.4;
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  color: var(--primary-text-color);
+  background-color: var(--background-color);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.player {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--background-color);
+  box-sizing: border-box;
+}
+
+.viewer {
+  flex-grow: 1;
+  position: relative;
+}
+
+.viewer canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.legend {
+  background-color: var(--background-color);
+  font-family: sans-serif;
+  font-size: 14px;
+  min-height: 48px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.legend ul {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.legend li {
+  align-items: center;
+  display: inline-flex;
+  transition: color 1s;
+  padding: 0 16px;
+}
+
+.legend span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend img {
+  height: 24px;
+  margin-left: 4px;
+  margin-right: 4px;
+  width: 24px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background-color: var(--control-background-color);
+  border-top: 1px solid var(--divider-color);
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  color: var(--primary-text-color);
+  cursor: pointer;
+  font-size: 20px;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controls button svg {
+  fill: var(--primary-text-color);
+}
+
+.controls button:hover {
+  opacity: 1;
+}
+
+.controls button:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+}
+
+.controls input[type="range"] {
+  flex-grow: 1;
+  width: 100%;
+  margin: 0 16px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 4px;
+  height: 6px;
+  outline: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.controls input[type="range"]:hover {
+  opacity: 1;
+}
+
+.controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent-color);
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.controls input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--accent-color);
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.step-counter {
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  min-width: 80px;
+  text-align: center;
+}
+</style></head><body style="background-color: rgb(255, 255, 255);"><div id="MathJax_Message" style="display: none;"></div>
+  <div id="root"><nav aria-label="Main Kaggle page navigation" class="sc-bjzMPS iZRUOq"><div class="sc-fFrLqr hEHtyj"><div class="sc-ffIBOD dKRkqd"><div class="sc-eNLTQs jQRbPa"><button aria-label="Navigation menu" title="Navigation menu" class="sc-koBvLg bYJwBT google-symbols notranslate">menu</button></div><a href="https://www.kaggle.com/competitions/playground-series-s5e11/team#site-content" class="sc-JQDoe iXfHEZ">Skip to<br>content</a><div class="sc-jjDSqR kUUyDE"><a href="https://www.kaggle.com/" aria-label="Return to Kaggle home page"><img src="./Predicting Loan Payback _ Kaggle_files/site-logo.svg" alt="Kaggle" class="sc-iKHArB knPRjS"></a></div></div></div><div class="sc-dRpCaM fFdrMO"><button class="sc-fgnnHK PKjEX"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;"><path fill-rule="evenodd" clip-rule="evenodd" d="M20 30L20 16L16 20L16 30L20 30Z" fill="#20BEFF"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 20L30 20L30 16L20 16L20 20Z" fill="#20BEFF"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M16 20L20 16L15.937 16L6 16L6 20L16 20Z" fill="#20BEFF"></path><rect x="20" y="16" width="4" height="10" transform="rotate(-180 20 16)" fill="#20BEFF"></rect></svg><span class="sc-hwddKA sc-jCfmij fbkSVc dLcWXX">Create</span></button></div><div class="sc-inhABl YJLUi"><div class="sc-mqDxO hRMXf"><div class="sc-ouTEB ilGUXR"><div class="sc-bVnBcQ hHXlwG"><div class="sc-iXANDt LHFzk"><div class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root sc-fEETNT dQTfeE css-feqhe6"><div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedStart css-omz4rr"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa hKbuim notranslate css-1jgtvd5" aria-hidden="true" style="margin-right: 8px;">search</span><input aria-invalid="false" autocomplete="off" id=":r7:" placeholder="Search" type="text" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart css-r1vfnz" value=""><fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline css-igs3ac"><legend class="css-ihdtdm"><span class="notranslate">​</span></legend></fieldset></div></div></div></div><ul class="MuiList-root km-list css-1uzmcsd" role="list"><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Home List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Home" tabindex="0" href="https://www.kaggle.com/" data-click-log-id="home" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Home" aria-label="Home">explore</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">Home</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Competitions List Item"><div class="sc-eXVaYZ kFGCxo sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Competitions" tabindex="0" href="https://www.kaggle.com/competitions" data-click-log-id="competitions" role="link" class="sc-fpikKz brCOKE" aria-current="page"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa hKbuim notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Competitions" aria-label="Competitions">emoji_events</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo ktDYxp" style="padding-left: 4px;">Competitions</p><div class="sc-eYRUSB glOaRS"></div></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Datasets List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Datasets" tabindex="0" href="https://www.kaggle.com/datasets" data-click-log-id="datasets" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Datasets" aria-label="Datasets">table_chart</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">Datasets</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Models List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Models" tabindex="0" href="https://www.kaggle.com/models" data-click-log-id="models" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Models" aria-label="Models">tenancy</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">Models</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Benchmarks List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Benchmarks" tabindex="0" href="https://www.kaggle.com/benchmarks" data-click-log-id="benchmarks" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Benchmarks" aria-label="Benchmarks">leaderboard</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">Benchmarks</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Game Arena List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Game Arena" tabindex="0" href="https://www.kaggle.com/game-arena" data-click-log-id="game-arena" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Game Arena" aria-label="Game Arena">smart_toy</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">Game Arena</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Code List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Code" tabindex="0" href="https://www.kaggle.com/code" data-click-log-id="code" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Code" aria-label="Code">code</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">Code</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Discussions List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Discussions" tabindex="0" href="https://www.kaggle.com/discussions" data-click-log-id="discussions" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Discussions" aria-label="Discussions">comment</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">Discussions</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Kaggle Learn List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Kaggle Learn" tabindex="0" href="https://www.kaggle.com/learn" data-click-log-id="learn" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Learn" aria-label="Learn">school</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">Learn</p></div></div></a></div></li></ul><ul class="MuiList-root km-list css-1uzmcsd" role="list"><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="More on Kaggle List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-current="false" aria-expanded="false" aria-label="More on Kaggle" tabindex="0" href="https://www.kaggle.com/competitions/playground-series-s5e11/team#" data-click-log-id="more" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="More" aria-label="More">expand_more</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">More</p></div></div></a></div></li></ul></div><div><div role="separator" class="sc-itBLYH ddKzBb sc-jkqJTp kiPKnd"></div><ul><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Your Work List Item"><div class="sc-eXVaYZ idRORJ sc-eUkiUm hwmgS km-listitem--small"><a aria-label="Your Work" tabindex="0" href="https://www.kaggle.com/work" data-click-log-id="your-work" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-jqchuL hfITES css-1jgtvd5" aria-hidden="true" title="Your Work" aria-label="Your Work">note_alt</span></div></div><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno"><p class="sc-dNdcvo cDXsBO" style="padding-left: 4px;">Your Work</p></div></div></a></div></li><li><button aria-label="Collapse Viewed" class="sc-egFxlz fjrPbd"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate css-1jgtvd5" aria-hidden="true">arrow_drop_down</span><span class="sc-eQwNpu sc-fNyeJO hIQOKp gwbxkU">Viewed</span></button><ul class="MuiList-root km-list sc-YerKM dwciFs css-1uzmcsd" role="list"><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="TMDB 5000 Movie Dataset List Item"><div class="sc-eXVaYZ idRORJ sc-Ybpel fYlThQ km-listitem--dense"><a aria-label="TMDB 5000 Movie Dataset" tabindex="0" href="https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><img src="./Predicting Loan Payback _ Kaggle_files/dataset-thumbnail.png" alt="" width="20" height="20" class="sc-eOyLsQ eQVpEP"></div></div><div class="sc-kCuUfV sc-bjxVRI imQvTu dEeLno"><p class="sc-fbQrwq sc-cETWCA kHxwkV krLpwO">TMDB 5000 Movie Dataset</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="⚙️ S5E11 | Loan Payback 🔍 (XGB·LGBM·ANN) List Item"><div class="sc-eXVaYZ idRORJ sc-Ybpel fYlThQ km-listitem--dense"><a aria-label="⚙️ S5E11 | Loan Payback 🔍 (XGB·LGBM·ANN)" tabindex="0" href="https://www.kaggle.com/code/analyticaobscura/s5e11-loan-payback-xgb-lgbm-ann" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><img src="./Predicting Loan Payback _ Kaggle_files/25787455-kg.png" alt="" width="20" height="20" class="sc-eOyLsQ jhxUNv"></div></div><div class="sc-kCuUfV sc-bjxVRI imQvTu dEeLno"><p class="sc-fbQrwq sc-cETWCA kHxwkV krLpwO">⚙️ S5E11 | Loan Payback 🔍 (XGB·LGBM·ANN)</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Predicting Loan Payback List Item"><div class="sc-eXVaYZ idRORJ sc-Ybpel fYlThQ km-listitem--dense"><a aria-label="Predicting Loan Payback" tabindex="0" href="https://www.kaggle.com/competitions/playground-series-s5e11" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><img src="./Predicting Loan Payback _ Kaggle_files/thumb76_76.png" alt="" width="20" height="20" class="sc-eOyLsQ eQVpEP"></div></div><div class="sc-kCuUfV sc-bjxVRI imQvTu dEeLno"><p class="sc-fbQrwq sc-cETWCA kHxwkV krLpwO">Predicting Loan Payback</p></div></div></a></div></li></ul></li><li><button aria-label="Collapse Edited" class="sc-egFxlz fjrPbd"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate css-1jgtvd5" aria-hidden="true">arrow_drop_down</span><span class="sc-eQwNpu sc-fNyeJO hIQOKp gwbxkU">Edited</span></button><ul class="MuiList-root km-list sc-YerKM dwciFs css-1uzmcsd" role="list"><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="⚙️ S5E11 | Loan Payback 🔍 (XGB·LGBM·ANN) List Item"><div class="sc-eXVaYZ idRORJ sc-Ybpel fYlThQ km-listitem--dense"><a aria-label="⚙️ S5E11 | Loan Payback 🔍 (XGB·LGBM·ANN)" tabindex="0" href="https://www.kaggle.com/code/fayez1010/s5e11-loan-payback-xgb-lgbm-ann" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><img src="./Predicting Loan Payback _ Kaggle_files/default-thumb.png" alt="" width="20" height="20" class="sc-eOyLsQ jhxUNv"></div></div><div class="sc-kCuUfV sc-bjxVRI imQvTu dEeLno"><p class="sc-fbQrwq sc-cETWCA kHxwkV krLpwO">⚙️ S5E11 | Loan Payback 🔍 (XGB·LGBM·ANN)</p></div></div></a></div></li><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="notebook0859b019dc List Item"><div class="sc-eXVaYZ idRORJ sc-Ybpel fYlThQ km-listitem--dense"><a aria-label="notebook0859b019dc" tabindex="0" href="https://www.kaggle.com/code/fayez1010/notebook0859b019dc" role="link" class="sc-fpikKz brCOKE"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><img src="./Predicting Loan Payback _ Kaggle_files/default-thumb.png" alt="" width="20" height="20" class="sc-eOyLsQ jhxUNv"></div></div><div class="sc-kCuUfV sc-bjxVRI imQvTu dEeLno"><p class="sc-fbQrwq sc-cETWCA kHxwkV krLpwO">notebook0859b019dc</p></div></div></a></div></li></ul></li><li></li></ul></div></div><div class="sc-eIiBYn kofgbs"><button class="sc-fOhSAu kEcULZ"><div class="sc-dOVIoE iZjCpz"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa fIphHV notranslate sc-csnnpD hOiQWm css-1jgtvd5" aria-hidden="true" aria-label="Open Active Events dialog">auto_awesome_motion</span></div><p class="sc-dNdcvo sc-kLyvpH cDXsBO eVBlVR">View Active Events</p></button></div></div></nav><nav aria-label="Main menu, search and your account" class="sc-fSwKIM iVsMfj"><div class="sc-GjvTv bFEAUD"><div class="sc-ffIBOD dKRkqd"><div class="sc-eNLTQs jQRbPa"><button aria-label="Navigation menu" title="Navigation menu" class="sc-koBvLg bYJwBT google-symbols notranslate">menu</button></div><a href="https://www.kaggle.com/competitions/playground-series-s5e11/team#site-content" class="sc-JQDoe iXfHEZ">Skip to<br>content</a><div class="sc-jjDSqR kUUyDE"><a href="https://www.kaggle.com/" aria-label="Return to Kaggle home page"><img src="./Predicting Loan Payback _ Kaggle_files/site-logo.svg" alt="Kaggle" class="sc-iKHArB knPRjS"></a></div></div></div><div class="sc-hndUf krlwxd"><div class="sc-cbrqwu gdFTII"><div class="sc-iXANDt LHFzk"><div class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root sc-fEETNT dQTfeE css-feqhe6"><div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedStart css-omz4rr"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa hKbuim notranslate css-1jgtvd5" aria-hidden="true" style="margin-right: 8px;">search</span><input aria-invalid="false" autocomplete="off" id=":r8:" placeholder="Search" type="text" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart css-r1vfnz" value=""><fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline css-igs3ac"><legend class="css-ihdtdm"><span class="notranslate">​</span></legend></fieldset></div></div></div></div><div class="sc-dYsygx mJZPh"><div class="sc-gJUwzu SoXCn"><div class="sc-bEXoF icIXSy"><div class="sc-gkYeAe elAOgR"><div class="sc-eEfxbP dsGvHB"></div><div class="sc-lehtBJ bcdcCJ sc-fdbPbf hqAhoR" aria-label="Fayez1010" role="button" tabindex="0"><div data-testid="avatar-image" title="Fayez1010" class="sc-bvErBc eRpkug" style="background-image: url(&quot;https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png&quot;);"></div><svg width="32" height="32" viewBox="0 0 32 32"><circle r="15" cx="16" cy="16" fill="none" stroke-width="2" style="stroke: rgb(241, 243, 244);"></circle><circle r="15" cx="16" cy="16" fill="none" stroke-width="2" style="stroke: rgb(32, 190, 255);"></circle></svg></div></div></div></div></div></div></nav><div id="site-content" class="sc-gdmatS iNGbIP legacy-less-light-theme" role="main"><div class="sc-emMPjM dFQanz"><div class="sc-bRKDuR egfHwv"><div data-nosnippet="true" class="sc-hvigdm fbPeTt">Kaggle uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic.</div><div class="sc-fhHczv dqvoKe"><a href="https://www.kaggle.com/cookies" class="sc-dTvVRJ gSHFhQ"><div class="sc-ggWZvA bxFwkO">Learn more</div></a><div class="sc-ggWZvA bxFwkO">OK, Got it.</div></div></div></div><div><div data-testid="competition-detail-render-tid" class="sc-dBKbBc gmEQgy competition"><div class="sc-HABRJ MRQpW"><div height="1px" class="sc-hZWYh drflkZ"></div><div class="sc-dwEJtG fVOUKt"><div class="sc-eOfwBW kzElTW"><a href="https://www.kaggle.com/organizations/kaggle" aria-label="Kaggle&#39;s profile" class="sc-lehtBJ bZNPWT"><div data-testid="avatar-image" title="Kaggle" class="sc-bvErBc eRpkug" style="background-image: url(&quot;https://storage.googleapis.com/kaggle-organizations/4/thumbnail.png&quot;);"></div><svg width="32" height="32" viewBox="0 0 32 32"><circle r="15" cx="16" cy="16" fill="none" stroke-width="2" style="stroke: rgb(255, 255, 255);"></circle><circle r="15" cx="16" cy="16" fill="none" stroke-width="2" style="stroke: rgb(32, 33, 36);"></circle></svg></a><span style="flex: 1 1 0%; margin-left: 16px;"><span><span class="sc-eQwNpu hIQOKp">Kaggle </span></span><span class="sc-eQwNpu hIQOKp"> · Playground Prediction Competition · <span title="Mon Dec 01 2025 05:59:00 GMT+0600 (Bangladesh Standard Time)" aria-label="2 days to go">2 days to go</span></span></span><div class="sc-fNcXvj hlRxIM"><div><button aria-disabled="false" tabindex="0" role="button" class="sc-pYNGo dWiDzy"><span class="sc-fVHBlr gHmzEf">Submit Prediction</span></button><div></div></div><span><button aria-label="Competition options menu collapsed" title="Competition Options" class="sc-koBvLg kQNjxk google-symbols notranslate">more_horiz</button></span></div></div><div wrap="hide" class="sc-jYwrAs CJunf sc-gLgElZ chdLub"><div class="sc-guPfGz eukZsY"><h1 class="sc-lgpSej sc-iuhxMu ksHbNq dofMWP">Predicting Loan Payback</h1><span class="sc-hwddKA sc-ghOvAx gUGhRz irbTHu" style="margin-bottom: 0px; max-width: unset;"><p class="sc-dNdcvo cDXsBO">Playground Series - Season 5, Episode 11</p></span></div><div wrap="hide" class="sc-kXiizz cZTMEf" style="align-self: unset;"><div class="sc-bjacoa iUjKez"><img src="./Predicting Loan Payback _ Kaggle_files/header" alt="" class="sc-faYJNO sc-ihPnsc bLdbcu cEdDQk"></div></div></div></div><div height="1px" class="sc-hZWYh drflkZ"></div><div class="sc-hSwHUf kbQcZf"><div class="sc-dwEJtG fVOUKt"><div class="sc-iFkQOo caiHjh" style="border-left: 10px solid rgb(255, 255, 255); margin-left: -10px;"><div class="sc-jiQZmP ddgpvY"><div class="sc-lcVlPe cwdTcP"><h2 class="sc-dntSTA sc-bKAKal bNPaHD eXQSzf">Predicting Loan Payback</h2></div></div><div class="sc-dEEWCA hDvaVV"><div class="MuiTabs-root sc-eUJmUS bhrcjP sc-dgUxlz doyykB css-pc1mzd"><div class="MuiTabs-scrollableX MuiTabs-hideScrollbar css-oqr85h" style="width: 99px; height: 99px; position: absolute; top: -9999px; overflow: scroll;"></div><div class="MuiTabs-scroller MuiTabs-hideScrollbar MuiTabs-scrollableX css-12qnib" style="margin-bottom: 0px;"><div class="MuiTabs-flexContainer css-k008qs" role="tablist"><a class="MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary sc-bhjLtx gjRJZI css-i5k1e3" tabindex="-1" role="tab" aria-selected="false" aria-label="Overview, 1 of 9" href="https://www.kaggle.com/competitions/playground-series-s5e11/overview" data-discover="true"><span class="sc-hwddKA gUGhRz">Overview</span><span class="MuiTouchRipple-root css-w0pj6f"></span></a><a class="MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary sc-bhjLtx gjRJZI css-i5k1e3" tabindex="-1" role="tab" aria-selected="false" aria-label="Data, 2 of 9" href="https://www.kaggle.com/competitions/playground-series-s5e11/data" data-discover="true"><span class="sc-hwddKA gUGhRz">Data</span><span class="MuiTouchRipple-root css-w0pj6f"></span></a><a class="MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary sc-bhjLtx gjRJZI css-i5k1e3" tabindex="-1" role="tab" aria-selected="false" aria-label="Code, 3 of 9" href="https://www.kaggle.com/competitions/playground-series-s5e11/code" data-discover="true"><span class="sc-hwddKA gUGhRz">Code</span><span class="MuiTouchRipple-root css-w0pj6f"></span></a><a class="MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary sc-bhjLtx gjRJZI css-i5k1e3" tabindex="-1" role="tab" aria-selected="false" aria-label="Models, 4 of 9" href="https://www.kaggle.com/competitions/playground-series-s5e11/models" data-discover="true"><span class="sc-hwddKA gUGhRz">Models</span><span class="MuiTouchRipple-root css-w0pj6f"></span></a><a class="MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary sc-bhjLtx gjRJZI css-i5k1e3" tabindex="-1" role="tab" aria-selected="false" aria-label="Discussion, 5 of 9" href="https://www.kaggle.com/competitions/playground-series-s5e11/discussion" data-discover="true"><span class="sc-hwddKA gUGhRz">Discussion</span><span class="MuiTouchRipple-root css-w0pj6f"></span></a><a class="MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary sc-bhjLtx gjRJZI css-i5k1e3" tabindex="-1" role="tab" aria-selected="false" aria-label="Leaderboard, 6 of 9" href="https://www.kaggle.com/competitions/playground-series-s5e11/leaderboard" data-discover="true"><span class="sc-hwddKA gUGhRz">Leaderboard</span><span class="MuiTouchRipple-root css-w0pj6f"></span></a><a class="MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary sc-bhjLtx gjRJZI css-i5k1e3" tabindex="-1" role="tab" aria-selected="false" aria-label="Rules, 7 of 9" href="https://www.kaggle.com/competitions/playground-series-s5e11/rules" data-discover="true"><span class="sc-hwddKA gUGhRz">Rules</span><span class="MuiTouchRipple-root css-w0pj6f"></span></a><a class="MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary Mui-selected sc-bhjLtx gjRJZI css-i5k1e3" tabindex="0" role="tab" aria-selected="true" aria-label="Team, 8 of 9" href="https://www.kaggle.com/competitions/playground-series-s5e11/team" data-discover="true"><span class="sc-hwddKA eMTvcI">Team</span><span class="MuiTouchRipple-root css-w0pj6f"></span></a><a class="MuiButtonBase-root MuiTab-root MuiTab-textColorPrimary sc-bhjLtx gjRJZI css-i5k1e3" tabindex="-1" role="tab" aria-selected="false" aria-label="Submissions, 9 of 9" href="https://www.kaggle.com/competitions/playground-series-s5e11/submissions" data-discover="true"><span class="sc-hwddKA gUGhRz">Submissions</span><span class="MuiTouchRipple-root css-w0pj6f"></span></a></div><span class="MuiTabs-indicator css-zn1p7a" style="left: 590.948px; width: 41.5625px;"></span></div></div></div></div></div><div role="separator" class="sc-itBLYH opqTs sc-boKDdR gRXFJN sc-dDEBgH ebbTan"></div></div><div style="height: 40px;"></div><div class="sc-eJxbIa ejsmrK"><div class="sc-cybEOH kBhiHq" style="margin-bottom: 40px;"><div class="sc-hImecg fUASZm sc-kwLmSP eStyVB"><div class="sc-jMpVQY eRjyhJ" style="margin-top: 6px; height: 36px;"><div class="sc-giIJXf eMHUhY"><div class="sc-dmnZre fiwziq"><h2 class="sc-eqYatC sc-dKttPI fQcMPC LXkwF">Your Team</h2></div></div></div><p class="sc-fbQrwq kHxwkV" style="margin-top: 12px;">Everyone that competes in a Competiton does so as a team - even if you're competing by yourself. <a emphasis="low" class="sc-kjwdDK kKxFJJ" href="https://www.kaggle.com/docs/competitions#forming-a-team" data-discover="true">Learn more</a>.</p></div><div class="sc-hImecg jeMbAB"><h3 class="sc-kvnevz jQNTEi" style="margin-top: 16px; margin-bottom: 24px;">General</h3><div class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root sc-fEETNT iUoswp css-feqhe6"><label class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeMedium MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeMedium MuiInputLabel-outlined css-sumscs" data-shrink="true" for=":r5m:" id=":r5m:-label">Team Name</label><div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-uy4oj7"><input aria-invalid="false" aria-describedby=":r5m:-helper-text" id=":r5m:" placeholder="Team Name" type="text" maxlength="30" class="MuiInputBase-input MuiOutlinedInput-input css-1i6iw64" value="Fayez1010"><fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline css-igs3ac"><legend class="css-14lo706"><span>Team Name</span></legend></fieldset></div><p class="MuiFormHelperText-root MuiFormHelperText-sizeMedium MuiFormHelperText-contained MuiFormHelperText-filled css-aviyaj" id=":r5m:-helper-text"><div role="alert" aria-live="assertive" class="sc-eBIPcU kSpXdL"><span class="sc-eqNDNG bqFWrF">This name will appear on your team's leaderboard position.</span><span class="sc-eqNDNG bqFWrF"></span></div></p></div></div><div class="sc-hImecg fUASZm"><div role="separator" class="sc-itBLYH opqTs" style="margin-top: 16px; margin-bottom: 16px;"></div></div><div class="sc-hImecg jdhHuD"><h3 class="sc-kvnevz jQNTEi" style="margin-bottom: 8px;">Let others know you're looking for teammates</h3><p class="sc-fbQrwq kHxwkV" style="margin-bottom: 24px;"><a emphasis="low" class="sc-kjwdDK kKxFJJ" href="https://www.kaggle.com/contact#/competitions/current/team/how" data-discover="true">See tips about forming teams</a></p><label class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd sc-ggOjCS bMXRSY css-3er6y6" id="team-up-switch-label"><span class="MuiSwitch-root MuiSwitch-sizeSmall sc-iAaBjR hYAPPn css-11gu2fq"><span class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-mh43to"><input class="PrivateSwitchBase-input MuiSwitch-input css-1m9pwf3" type="checkbox"><span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa dZzYCt notranslate css-1jgtvd5" aria-hidden="true">remove</span><span class="MuiTouchRipple-root css-w0pj6f"></span></span><span class="MuiSwitch-track css-1ju1kxc"></span></span><span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-9l3uo3"><p class="sc-fbQrwq jnmBCO">Display your status with <span class="google-symbols notranslate MuiIcon-root MuiIcon-fontSizeMedium sc-jytpVa hKbuim notranslate css-1jgtvd5" aria-hidden="true" style="width: 24px; vertical-align: middle;">emoji_people</span> on the leaderboard</p></span></label></div><div class="sc-hImecg fUASZm"><div role="separator" class="sc-itBLYH opqTs" style="margin-top: 16px; margin-bottom: 16px;"></div></div><div class="sc-hImecg jdhMRx"><h3 class="sc-kvnevz jQNTEi">Team Members</h3><p class="sc-fbQrwq kHxwkV" style="margin-top: 8px;">Your team can have a maximum of 3 members.</p><ul class="MuiList-root km-list css-1uzmcsd" role="list" style="margin-top: 8px;"><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Fayez1010 (You) List Item"><div class="sc-eXVaYZ idRORJ km-listitem--medium" style="padding-top: 16px; padding-bottom: 16px;"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><a href="https://www.kaggle.com/fayez1010" target="_blank" aria-label="Fayez1010 (You)&#39;s profile (opens in a new tab)" class="sc-lehtBJ bcdcCJ"><div data-testid="avatar-image" title="Fayez1010 (You)" class="sc-bvErBc dpjTqg" style="background-image: url(&quot;https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png&quot;);"></div><svg width="48" height="48" viewBox="0 0 48 48"><circle r="22.5" cx="24" cy="24" fill="none" stroke-width="3" style="stroke: rgb(241, 243, 244);"></circle><circle r="22.5" cx="24" cy="24" fill="none" stroke-width="3" style="stroke: rgb(32, 190, 255);"></circle></svg></a></div></div><div class="sc-kSaXSp kjrBhT"><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno">Fayez1010 (You)</div><span class="sc-eqNDNG sc-fYRIQK lmrToK ktLrYU">Team Leader</span></div></div><div class="sc-gWaSiO kfPqHv"><div></div></div></div></li></ul><h4 class="sc-dFVmKS fpqYfg" style="margin-top: 8px; margin-bottom: 8px;">Send Invitation</h4><p class="sc-fbQrwq kHxwkV" style="margin-bottom: 16px;">You can only invite one team at a time.</p><ul class="MuiList-root km-list css-1uzmcsd" role="list"><li class="MuiListItem-root MuiListItem-gutters sc-jkvfRO hwBMTA css-22wag7" aria-label="Faheem_here List Item"><div class="sc-eXVaYZ idRORJ km-listitem--medium"><div class="sc-jxYSNo eWhlcc"><div class="sc-zOxLx gBzEKy"><div class="sc-cgHfjM bOWpLD"><a href="https://www.kaggle.com/faheemhere" target="_blank" aria-label="Faheem_here&#39;s profile (opens in a new tab)" class="sc-lehtBJ bcdcCJ"><div data-testid="avatar-image" title="Faheem_here" class="sc-bvErBc dpjTqg" style="background-image: url(&quot;https://storage.googleapis.com/kaggle-avatars/thumbnails/21862639-kg.jpeg?t=2025-02-04-20-12-22&quot;);"></div><svg width="48" height="48" viewBox="0 0 48 48"><circle r="22.5" cx="24" cy="24" fill="none" stroke-width="3" style="stroke: rgb(241, 243, 244);"></circle><circle r="22.5" cx="24" cy="24" fill="none" stroke-width="3" style="stroke: rgb(32, 190, 255);"></circle></svg></a></div></div><div class="sc-kSaXSp kjrBhT"><div class="sc-kCuUfV sc-bjxVRI bXQAUF dEeLno">Faheem_here</div><span class="sc-eqNDNG sc-fYRIQK lmrToK ktLrYU">Faheem_here (Lead)</span></div></div><div class="sc-gWaSiO kfPqHv"><button tabindex="0" role="button" class="sc-pYNGo cfktCu"><span class="sc-fVHBlr gHmzEf">Revoke Invite</span></button></div></div></li></ul><h4 class="sc-dFVmKS fpqYfg" style="margin-top: 24px;">Received Invitations</h4><p class="sc-fbQrwq kHxwkV" style="margin-top: 8px;">You haven't received invitations from other teams.</p></div></div><div class="sc-dkynKm eHomEk sc-jlvjfl IiEKL"><div role="separator" class="sc-itBLYH opqTs"></div><div class="sc-dygXUw cxYBLr"><button aria-disabled="false" tabindex="0" role="button" class="sc-pYNGo dWiDzy"><span class="sc-fVHBlr gHmzEf">Save Changes</span></button></div></div><div class="sc-llpkNJ gUyYLQ"></div></div></div></div></div><div id="nav-footer" class="sc-bsDpAt cbKRDS"></div></div><div aria-live="polite" aria-atomic="true" role="alert" class="sc-jTXfsZ DtMhK">Invite sent.</div></div>
+
+
+<script type="text/javascript" crossorigin="anonymous" src="./Predicting Loan Payback _ Kaggle_files/config.js.download"></script></body>
+<div id="smartyContainer" style="position: absolute; top: 0px; right: 0px; line-height: initial; z-index: 2147483647; width: auto; font-size: initial;"><template shadowrootmode="open"><style>@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfedw.ttf) format('truetype');
+}
+@media screen and (max-width: 812px) {
+  #sm-coupon-container {
+    position: fixed;
+    bottom: -6000px;
+    z-index: 2147483647;
+    -webkit-transition: all 0.8s;
+    -moz-transition: all 0.8s;
+    -o-transition: all 0.8s;
+    transition: all 0.8s;
+  }
+  #sm-coupon-container.sm-animate-visible {
+    bottom: 0;
+  }
+  #sm-coupon-container.sm-centered {
+    bottom: 0;
+  }
+  #sm-coupon-container .sm-coupon-wrapper {
+    background-color: #ffffff;
+    border-radius: 15px;
+    width: 100vw;
+  }
+  #sm-coupon-container .sm-header {
+    margin: 0px;
+    padding: 0px;
+    border-bottom: 1px solid #eee;
+  }
+  #sm-coupon-container .sm-header .sm-logo1 {
+    margin: 7px 5px 0 5px;
+    cursor: pointer;
+  }
+  #sm-coupon-container .sm-header img.sm-logo1 {
+    width: 80px;
+  }
+  #sm-coupon-container .sm-header .sm-cross-icon {
+    float: right;
+    cursor: pointer;
+    margin-top: 7px;
+    margin-right: 5px;
+  }
+  #sm-coupon-container .sm-header .sm-cross-icon img {
+    margin: 10px 14px;
+    width: 11px;
+  }
+  #sm-coupon-container .sm-activation-button {
+    font-size: 18px;
+    text-align: center;
+    min-width: 70%;
+    padding: 0 5px;
+    line-height: 40px;
+    border-radius: 5px;
+  }
+  #sm-coupon-container .sm-activation-button :hover {
+    font-size: 22px;
+    min-width: 85%;
+  }
+  #sm-coupon-container .sm-activation-button img {
+    height: 15px;
+  }
+  #sm-coupon-container .sm-support a {
+    font-size: 8px !important;
+  }
+  #sm-coupon-container .sm-coupon-codes {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 5px;
+  }
+  #sm-coupon-container .sm-valid-codes {
+    overflow: hidden;
+    height: 56px;
+  }
+  #sm-coupon-container #exclusions-text {
+    font-family: Verdana;
+    font-size: 8pt;
+    bottom: 40px;
+    background-color: #eeeeee;
+    color: #333333;
+    padding: 5px 20px;
+    border-radius: 5px;
+  }
+  #sm-coupon-container h1 {
+    font-size: 20px;
+  }
+  #sm-coupon-container h2 {
+    font-size: 18px;
+  }
+  #sm-coupon-container h3 {
+    font-size: 15px;
+  }
+  #sm-coupon-container h4 {
+    font-size: 12px;
+  }
+  #sm-coupon-container h5 {
+    font-size: 10px;
+  }
+  #sm-coupon-container h6 {
+    font-size: 10.2px;
+  }
+}
+@media screen and (min-width: 813px) {
+  #sm-coupon-container {
+    position: fixed;
+    z-index: 2147483647;
+    top: -8px;
+    right: -3600px;
+    -webkit-transition: all 0.4s;
+    -moz-transition: all 0.4s;
+    -o-transition: all 0.4s;
+    transition: all 0.4s;
+  }
+  #sm-coupon-container.sm-animate-visible {
+    right: 0;
+  }
+  #sm-coupon-container.sm-centered {
+    right: calc(50vw - 325px);
+    top: calc(50vh - 240px);
+  }
+  #sm-coupon-container .sm-coupon-wrapper {
+    width: 374px;
+  }
+  #sm-coupon-container .sm-header {
+    margin: 0px;
+    padding: 0 15px;
+  }
+  #sm-coupon-container .sm-header .sm-logo1 {
+    margin: 10px;
+    cursor: pointer;
+  }
+  #sm-coupon-container .sm-header .sm-cross-icon {
+    float: right;
+    margin-top: 11px;
+    cursor: pointer;
+  }
+  #sm-coupon-container .sm-activation-button {
+    font-size: 20px;
+    text-align: center;
+    min-width: 70%;
+    padding: 0 5px;
+    line-height: 45px;
+    border-radius: 5px;
+  }
+  #sm-coupon-container .sm-activation-button :hover {
+    font-size: 22px;
+    min-width: 85%;
+  }
+  #sm-coupon-container .sm-activation-button img {
+    height: 15px;
+  }
+  #sm-coupon-container .sm-coupon-codes {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 5px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  #sm-coupon-container .sm-valid-codes {
+    overflow: hidden;
+    height: 62px;
+  }
+  #sm-coupon-container #exclusions-text {
+    font-family: Verdana;
+    font-size: 8pt;
+    margin-left: 15px;
+    position: absolute;
+    bottom: 40px;
+    width: 300px;
+    background-color: #eeeeee;
+    color: #333333;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  #sm-coupon-container h1 {
+    font-size: 25px;
+  }
+  #sm-coupon-container h2 {
+    font-size: 20px;
+  }
+  #sm-coupon-container h3 {
+    font-size: 18px !important;
+    text-align: center !important;
+  }
+  #sm-coupon-container h4 {
+    font-size: 15px;
+  }
+  #sm-coupon-container h5 {
+    font-size: 12px;
+  }
+  #sm-coupon-container h6 {
+    font-size: 10.2px;
+  }
+}
+#sm-coupon-container.no-transition {
+  -webkit-transition: none;
+  -moz-transition: none;
+  -o-transition: none;
+  transition: none;
+}
+#sm-coupon-container span#checkedCoupons,
+#sm-coupon-container span#totalCoupons {
+  font-size: inherit;
+}
+#sm-coupon-container .sm-coupon-wrapper {
+  background-color: #ffffff;
+  border-radius: 5px;
+  margin-top: 0px;
+  margin-right: 15px;
+  margin-top: 25px;
+}
+#sm-coupon-container a,
+#sm-coupon-container a:hover {
+  text-decoration: none;
+  cursor: pointer;
+}
+#sm-coupon-container .sm-activation-button {
+  display: inline-block;
+  background-color: #6d6fd5 !important;
+  color: #fff;
+  cursor: pointer;
+  -webkit-transition: 0.05s;
+  transition: 0.05s;
+  transition-timing-function: ease-in-out;
+}
+#sm-coupon-container #sm-style-4::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+  background-color: #F5F5F5;
+}
+#sm-coupon-container #sm-style-4::-webkit-scrollbar {
+  width: 4px;
+  background-color: #999999;
+}
+#sm-coupon-container #sm-style-4::-webkit-scrollbar-thumb {
+  background-color: #999999;
+  border: 2px solid #999999;
+}
+#sm-coupon-container .sm-margin0 {
+  margin: 0px;
+}
+#sm-coupon-container .sm-coupons {
+  background-color: #fff;
+  padding: 0px 10px;
+  width: 100%;
+  text-align: center;
+  text-transform: none;
+}
+#sm-coupon-container .sm-best-coupons {
+  background-color: #6d6fd5 !important;
+  display: inline-block;
+  padding: 0 55px;
+  line-height: 49px;
+  color: #fff !important;
+  font-size: 18px;
+  cursor: pointer;
+  text-align: center;
+  border-radius: 5px;
+}
+#sm-coupon-container .sm-claim {
+  background-color: #6d6fd5 !important;
+  display: inline-block;
+  padding: 0 55px;
+  line-height: 49px;
+  color: #fff !important;
+  font-size: 18px;
+  cursor: pointer;
+  text-align: center;
+  border-radius: 5px;
+}
+#sm-coupon-container .sm-invalid-codes {
+  width: initial;
+}
+#sm-coupon-container .sm-support {
+  float: left;
+  margin-right: 15px;
+  width: initial;
+}
+#sm-coupon-container .sm-support .sm-icon {
+  float: left;
+  height: 20px;
+  margin-bottom: 5px;
+  width: 100%;
+}
+#sm-coupon-container .sm-support .sm-invalid {
+  transition: margin 0.1s;
+  -webkit-transition: margin 0.1s;
+  float: none;
+}
+#sm-coupon-container .sm-support .sm-valid {
+  margin: 5px;
+  transition: margin 0.1s;
+  -webkit-transition: margin 0.1s;
+}
+#sm-coupon-container .sm-support a {
+  width: 100%;
+  background-color: #e8e8e8 !important;
+  color: #6d6fd5 !important;
+  padding: 10px 8px;
+  font-size: 11px;
+  letter-spacing: 0.35px;
+  font-weight: 700;
+  border-radius: 5px;
+  min-width: 100px;
+  text-align: center;
+  transition: all 0.4s;
+  -webkit-transition: all 0.4s;
+}
+#sm-coupon-container .sm-coupon-invalid {
+  background-color: #fff !important;
+  width: 100%;
+  opacity: 0.3;
+  border: solid 1px #e8e8e8;
+  color: #5e5e5e;
+  padding: 2px 0px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 5px;
+}
+#sm-coupon-container .sm-progress-bar {
+  float: left;
+  width: 0;
+  height: 100%;
+  font-size: 12px;
+  line-height: 20px;
+  color: #fff;
+  text-align: center;
+  background-color: #6d6fd5;
+  -webkit-box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  -webkit-transition: width 0.6s ease;
+  -o-transition: width 0.6s ease;
+  transition: width 0.6s ease;
+}
+#sm-coupon-container .sm-progress {
+  height: 7px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  -webkit-box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+#sm-coupon-container .sm-not-working {
+  position: absolute;
+  bottom: 10px;
+  width: 374px;
+  right: 25px;
+  text-align: center;
+}
+#sm-coupon-container .sm-not-working a {
+  text-transform: none;
+  color: #6d6fd5;
+}
+#sm-coupon-container .sm-error-img {
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+#sm-coupon-container .sm-error {
+  font-size: 14px;
+  margin-top: 30px;
+  text-align: left;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+#sm-coupon-container .sm-error ul {
+  text-align: left;
+  margin-bottom: 30px;
+  padding-left: 20px;
+  list-style-type: disc !important;
+}
+#sm-coupon-container .sm-error ul li {
+  font-size: 14px;
+}
+#sm-coupon-container .sm-content {
+  font-size: 16px !important;
+  margin: 20px;
+  text-align: center;
+}
+#sm-coupon-container .sm-content a.sm-visit {
+  background-color: #6d6fd5 !important;
+  display: inline-block;
+  padding: 0 55px;
+  line-height: 49px;
+  color: #fff !important;
+  font-size: 18px;
+  cursor: pointer;
+  text-align: center;
+  border-radius: 5px;
+}
+#sm-coupon-container .sm-primary,
+#sm-coupon-container .sm-button {
+  background-color: #6d6fd5;
+  width: 100%;
+  line-height: 49px;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  text-align: center;
+  padding: 9px 15px;
+  border-radius: 5px;
+}
+#sm-coupon-container .sm-activate-later {
+  font-size: 14px !important;
+  font-weight: 600;
+  color: #252d6a;
+}
+#sm-coupon-container .sm-coupon {
+  display: inline !important;
+  background-color: #e8e8e8 !important;
+  color: #6d6fd5 !important;
+  padding: 10px 20px !important;
+  font-size: 15px !important;
+  letter-spacing: 0.35px !important;
+  font-weight: 700 !important;
+  border-radius: 5px !important;
+  min-width: 100px !important;
+  text-align: center !important;
+}
+#sm-coupon-container .sm-share-coupon {
+  background-color: #6d6fd5 !important;
+  width: 100% !important;
+  line-height: 49px !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  padding: 9px 15px !important;
+  border-radius: 5px !important;
+}
+#sm-coupon-container .sm-working-coupon {
+  color: #252d6a;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 5px;
+}
+#sm-coupon-container .sm-congrats {
+  color: #f5a80c;
+  font-size: 27px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 40px;
+}
+#sm-coupon-container .sm-green {
+  color: #00c57d;
+  font-weight: 700;
+  font-size: 20px;
+}
+#sm-coupon-container .sm-success-btn {
+  padding: 10px;
+  height: 42px;
+  overflow: hidden;
+  background-color: transparent;
+  border-color: #6d6fd5 !important;
+  border-radius: 5px;
+  border-style: solid;
+  border-width: 1px;
+  color: #6d6fd5;
+  font-weight: bold !important;
+  font-size: 15px !important;
+  cursor: pointer;
+}
+#sm-coupon-container .sm-button-disabled {
+  padding: 10px;
+  height: 42px;
+  overflow: hidden;
+  background-color: transparent;
+  border-radius: 5px;
+  border-style: solid;
+  border-width: 1px;
+  color: #aaa;
+  font-weight: bold !important;
+  font-size: 15px !important;
+  cursor: pointer;
+}
+#sm-coupon-container .sm-review {
+  background: #6d6fd5;
+  color: #fff;
+  width: 185px;
+  margin: auto;
+}
+#sm-coupon-container .sm-logo {
+  justify-self: start;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+#sm-coupon-container .sm-close {
+  margin: 5px 10px;
+  justify-self: end;
+  align-self: start;
+  cursor: pointer;
+}
+#sm-coupon-container .exclusions {
+  text-align: center;
+}
+#sm-coupon-container #exclusions-button {
+  font-weight: 600;
+  font-size: 9pt;
+  cursor: pointer;
+}
+#sm-coupon-container .exclusions-hidden {
+  display: none;
+}
+#sm-coupon-container .sm-code {
+  color: #6d6fd5;
+}
+#sm-coupon-container .sm-copy {
+  border: 1px solid #f5a80c;
+  background: #ffc954;
+}
+#sm-coupon-container .sm-coupon-list::-webkit-scrollbar-thumb {
+  background-color: #6d6fd5;
+}
+#sm-coupon-container .sm-go {
+  background-color: #f5a80c;
+  color: #FFF;
+}
+#sm-coupon-container .span-all {
+  grid-column: 1 / span 2;
+}
+#sm-coupon-container .sm-save {
+  font-size: 13pt;
+  font-weight: 800;
+  color: #252d6a;
+  margin-bottom: 15px;
+}
+#sm-coupon-container .sm-price-redirect {
+  cursor: pointer;
+}
+#sm-coupon-container .sm-refer-email {
+  padding: 10px;
+  height: 35px;
+  width: 175px;
+  border-color: #949393 !important;
+  border-radius: 8px 0px 0px 8px;
+  border-style: solid;
+  border-width: 1px;
+  outline: none;
+  font-size: 14px !important;
+}
+#sm-coupon-container .sm-refer-submit {
+  padding: 5px 7px 7px 8px;
+  height: 32px;
+  overflow: hidden;
+  background-color: #6d6fd5;
+  border-color: #6d6fd5 !important;
+  border-radius: 0px 8px 8px 0px;
+  border-style: solid;
+  border-width: 1px;
+  color: #fff;
+  font-size: 15px !important;
+  cursor: pointer;
+}
+#sm-coupon-container .sm-refer-btn {
+  margin: auto;
+  padding: 6px;
+  height: 38px;
+  width: 180px;
+  overflow: hidden;
+  background-color: transparent;
+  border-color: #6d6fd5 !important;
+  border-radius: 5px;
+  border-style: solid;
+  border-width: 1px;
+  color: #6d6fd5;
+  font-size: 15px !important;
+  font-weight: bold;
+  cursor: pointer;
+}
+#sm-coupon-container .sm-referral-msg {
+  font-size: 14px !important;
+  margin: 5px;
+  font-weight: 500;
+  height: 40px;
+}
+#sm-coupon-container .sm-referral-success {
+  color: #00c57d;
+}
+#sm-coupon-container .sm-referral-error {
+  color: #ff0000;
+}
+#sm-coupon-container .sm-exclusions {
+  padding: 10px 0px;
+  color: #716f6f;
+  font-size: 14px;
+}
+#sm-coupon-container .sm-small-link {
+  text-decoration: underline;
+  color: #252d6a;
+  font-size: 8pt;
+  cursor: pointer;
+}
+#sm-inline-content {
+  all: initial;
+}
+#sm-inline-content .sm-searching-button {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 5px;
+  border: 2px solid #ccc;
+  color: #888;
+  font-family: Poppins;
+  font-size: 11pt;
+  font-weight: bold;
+  margin: 5px 0;
+  padding-top: 5px;
+  height: 22px;
+}
+#sm-inline-content .sm-found-button {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 5px;
+  background-color: #6d6fd5;
+  color: #ffffff;
+  border: initial;
+  font-family: Poppins;
+  font-size: 11pt;
+  font-weight: bold;
+  margin: 5px 0;
+  padding-top: 5px;
+  height: 25px;
+  cursor: pointer;
+}
+#sm-inline-content .sm-img {
+  vertical-align: middle;
+  height: 20px;
+  margin-right: 5px;
+}
+#sm-inline-content .sm-loading {
+  vertical-align: middle;
+  height: 8px;
+}
+#sm-full-loader {
+  position: fixed;
+  z-index: 2147483646;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  opacity: 0.7;
+}
+.bg-facebook {
+  background-color: #3c579e;
+}
+.bg-google {
+  background-color: #4285f4;
+}
+.bg-microsoft {
+  background-color: #2f2f2f;
+}
+.bg-apple {
+  background-color: #000000;
+}
+</style></template></div></html>
